@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  @keyframes slideIn {
+    0% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0%);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideOut {
+    0% {
+      transform: translateX(0%);
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-out {
+    animation: slideOut 0.5s ease-in forwards;
+  }
+}
+
+/* Custom input number spin button style */
+.custom-number-input::-webkit-outer-spin-button,
+.custom-number-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+  filter: invert(60%) sepia(10%) saturate(300%) hue-rotate(200deg);
+  /* 🔹 Shu yerda rangni o'zgartirasiz */
+}
+
+/* Firefox uchun */
+.custom-number-input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+
+.custom-toggle::after {
+  @apply bg-green-500; /* Tailwind class ishlatish */
+}
+
+/* Checked toggle knob rangi */
+.custom-toggle:checked::after {
+  @apply bg-red-500; /* Tailwind class ishlatish */
+}
+
+
+
+html,
+  body,
+  #root {
+    @apply h-full bg-[#f7f7f7];
+  }
+
+  #root {
+    @apply flex flex-col;
+  }
+  main {
+    @apply grow;
+  }
+
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
